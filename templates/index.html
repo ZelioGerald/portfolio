@@ -239,7 +239,16 @@
             <li>{{ b }}</li>
             {% endfor %}
           </ul>
-          {% if e.image %}
+          {% if e.gallery %}
+          <div class="gallery">
+            {% for g in e.gallery %}
+            <figure class="gallery__item" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}" data-lightbox data-caption="{{ g.caption }}">
+              <img src="{{ g.image }}" alt="{{ g.caption }}" loading="lazy">
+              <figcaption>{{ g.caption }}</figcaption>
+            </figure>
+            {% endfor %}
+          </div>
+          {% elif e.image %}
           <figure class="timeline__photo">
             <img src="{{ e.image }}" alt="{{ e.image_caption or (e.role + ' at ' + e.org) }}" loading="lazy">
             {% if e.image_caption %}<figcaption>{{ e.image_caption }}</figcaption>{% endif %}
@@ -281,6 +290,14 @@
   <footer class="footer">
     <p>&copy; {{ year }} {{ site.name }}. Built with Python &amp; Flask.</p>
   </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">&#10094;</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&#10095;</button>
+  </div>
 
   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

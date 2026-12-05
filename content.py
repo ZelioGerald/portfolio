@@ -303,15 +303,25 @@ EXPERIENCE = [
             "Active member of the CodingHQ developer community, and part of the "
             "organising team for CodeConnect, CodingHQ's annual end-of-year "
             "conference, two years running.",
-            "CodeConnect 2025 — organising team member (29 Nov 2025, Crystal "
+            "CodeConnect 2025 — organising team member (29 Nov 2025, Krystal "
             "Palace, Akwa, Douala).",
             "CodeConnect 2026 — organising team member for the main conference "
-            "day, themed “Engineering Done Right” (28 Nov 2026, Crystal "
+            "day, themed “Engineering Done Right” (28 Nov 2026, Krystal "
             "Palace, Akwa, Douala), plus a second networking day at Black & "
             "White, Bonanjo.",
         ],
-        "image": "/static/img/codeconnect-2026.jpg",
-        "image_caption": "At CodeConnect 2026 — “Engineering Done Right,” Crystal Palace, Akwa, Douala.",
+        "gallery": [
+            {
+                "image": "/static/img/codeconnect-2026-venue.jpg",
+                "caption": "CodeConnect 2026 main conference day — Krystal Palace, "
+                           "Douala (28 Nov 2026).",
+            },
+            {
+                "image": "/static/img/codeconnect-2026.jpg",
+                "caption": "At CodeConnect 2026 — “Engineering Done Right,” "
+                           "Krystal Palace, Akwa, Douala.",
+            },
+        ],
     },
     {
         "role": "Software Development Intern",
