@@ -308,18 +308,18 @@ EXPERIENCE = [
             "CodeConnect 2026 — organising team member for the main conference "
             "day, themed “Engineering Done Right” (28 Nov 2026, Krystal "
             "Palace, Akwa, Douala), plus a second networking day at Black & "
-            "White, Bonanjo.",
+            "White, Bonanjo (29 Nov 2026).",
         ],
         "gallery": [
             {
                 "image": "/static/img/codeconnect-2026-venue.jpg",
-                "caption": "CodeConnect 2026 main conference day — Krystal Palace, "
-                           "Douala (28 Nov 2026).",
+                "caption": "CodeConnect 2026, Day 1 — main conference day at "
+                           "Krystal Palace, Akwa, Douala (28 Nov 2026).",
             },
             {
                 "image": "/static/img/codeconnect-2026.jpg",
-                "caption": "At CodeConnect 2026 — “Engineering Done Right,” "
-                           "Krystal Palace, Akwa, Douala.",
+                "caption": "CodeConnect 2026, Day 2 — networking day at Black & "
+                           "White, Bonanjo (29 Nov 2026).",
             },
         ],
     },
