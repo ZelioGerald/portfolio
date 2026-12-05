@@ -1,6 +1,7 @@
 // Progressive-enhancement JS: mobile nav, scroll progress, scroll-reveal,
-// nav scrollspy, typed-role headline, and an animated stat counter.
-// No external libraries — everything here is vanilla DOM/IntersectionObserver.
+// nav scrollspy, typed-role headline, an animated stat counter, and a
+// photo gallery lightbox. No external libraries — everything here is
+// vanilla DOM/IntersectionObserver.
 
 document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
@@ -9,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollSpy();
   initTypedRoles();
   initStatCounters();
+  initLightbox();
 });
 
 function initMobileNav() {
@@ -181,4 +183,65 @@ function initStatCounters() {
   );
 
   counters.forEach((el) => observer.observe(el));
+}
+
+function initLightbox() {
+  const items = Array.from(document.querySelectorAll("[data-lightbox]"));
+  if (!items.length) return;
+
+  const lightbox = document.getElementById("lightbox");
+  const imgEl = document.getElementById("lightboxImg");
+  const captionEl = document.getElementById("lightboxCaption");
+  const closeBtn = document.getElementById("lightboxClose");
+  const prevBtn = document.getElementById("lightboxPrev");
+  const nextBtn = document.getElementById("lightboxNext");
+  if (!lightbox || !imgEl) return;
+
+  let currentIndex = 0;
+
+  const show = (index) => {
+    currentIndex = (index + items.length) % items.length;
+    const item = items[currentIndex];
+    const img = item.querySelector("img");
+    // Quick crossfade: fade out, swap src, fade back in.
+    imgEl.style.opacity = "0";
+    setTimeout(() => {
+      imgEl.src = img.src;
+      imgEl.alt = img.alt;
+      captionEl.textContent = item.getAttribute("data-caption") || "";
+      imgEl.style.opacity = "1";
+    }, 120);
+  };
+
+  const open = (index) => {
+    show(index);
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  const close = () => {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+  items.forEach((item, index) => {
+    item.addEventListener("click", () => open(index));
+  });
+
+  closeBtn.addEventListener("click", close);
+  prevBtn.addEventListener("click", () => show(currentIndex - 1));
+  nextBtn.addEventListener("click", () => show(currentIndex + 1));
+
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) close();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("is-open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(currentIndex - 1);
+    if (e.key === "ArrowRight") show(currentIndex + 1);
+  });
 }
