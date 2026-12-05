@@ -5,23 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ site.title }}</title>
   <meta name="description" content="{{ hero.headline }}">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
   <header class="nav" id="top">
     <div class="nav__inner">
       <a class="nav__brand" href="#top">ZGN<span class="dot">.</span></a>
       <nav class="nav__links" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#flagship">Flagship</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-nav-link>About</a>
+        <a href="#skills" data-nav-link>Skills</a>
+        <a href="#flagship" data-nav-link>Flagship</a>
+        <a href="#projects" data-nav-link>Projects</a>
+        <a href="#experience" data-nav-link>Experience</a>
+        <a href="#contact" data-nav-link>Contact</a>
       </nav>
       <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinksMobile" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
@@ -41,49 +42,69 @@
 
     <!-- HERO -->
     <section class="hero">
-      <div class="hero__inner">
-        <p class="eyebrow">{{ hero.greeting }}</p>
-        <h1>{{ hero.headline }}</h1>
-        <p class="hero__sub">{{ hero.subheadline }}</p>
-        <div class="hero__cta">
-          <a class="btn btn--primary" href="{{ hero.cta_primary.href }}">{{ hero.cta_primary.label }}</a>
-          <a class="btn btn--ghost" href="{{ hero.cta_secondary.href }}">{{ hero.cta_secondary.label }}</a>
-        </div>
-        <ul class="hero__meta">
-          <li>📍 {{ site.location }}</li>
-          <li>🐍 Python-first</li>
-          <li>🧠 AI / ML &amp; Computer Vision</li>
-        </ul>
+      <div class="hero__blobs" aria-hidden="true">
+        <span class="blob blob--a"></span>
+        <span class="blob blob--b"></span>
       </div>
+      <div class="hero__inner">
+        <div class="hero__copy" data-reveal>
+          <p class="eyebrow">{{ hero.greeting }}</p>
+          <h1>
+            <span class="typed" id="typedRole" data-roles='{{ hero.roles | tojson }}'>{{ hero.roles[0] }}</span>
+          </h1>
+          <p class="hero__headline-static">{{ hero.headline }}</p>
+          <p class="hero__sub">{{ hero.subheadline }}</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="{{ hero.cta_primary.href }}">{{ hero.cta_primary.label }}</a>
+            <a class="btn btn--ghost" href="{{ hero.cta_secondary.href }}">{{ hero.cta_secondary.label }}</a>
+          </div>
+          <ul class="hero__meta">
+            <li>📍 {{ site.location }}</li>
+            <li>🐍 Python-first</li>
+            <li>🧠 AI / ML &amp; Computer Vision</li>
+          </ul>
+        </div>
+        <div class="hero__visual" data-reveal data-reveal-delay="1">
+          <img src="{{ url_for('static', filename='img/hero-network.png') }}" alt="Abstract neural network illustration" class="hero__network">
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to About section">
+        <span></span>
+      </a>
     </section>
 
     <!-- ABOUT -->
     <section class="section" id="about">
-      <h2 class="section__title"><span>01.</span> About</h2>
+      <h2 class="section__title" data-reveal><span>01.</span> About</h2>
       <div class="about">
-        <div class="about__bio">
-          {% for para in about.bio.split('\n\n') %}
-          <p>{{ para }}</p>
-          {% endfor %}
+        <div class="about__portrait" data-reveal>
+          <img src="{{ url_for('static', filename='img/about-portrait.jpg') }}" alt="Monogram illustration for Zelio Gerald Njunchop">
         </div>
-        <ul class="about__highlights">
-          {% for h in about.highlights %}
-          <li>{{ h }}</li>
-          {% endfor %}
-        </ul>
+        <div class="about__content">
+          <div class="about__bio" data-reveal>
+            {% for para in about.bio.split('\n\n') %}
+            <p>{{ para }}</p>
+            {% endfor %}
+          </div>
+          <ul class="about__highlights">
+            {% for h in about.highlights %}
+            <li data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">{{ h }}</li>
+            {% endfor %}
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- SKILLS -->
     <section class="section section--alt" id="skills">
-      <h2 class="section__title"><span>02.</span> Skills</h2>
+      <h2 class="section__title" data-reveal><span>02.</span> Skills</h2>
       <div class="skills-grid">
         {% for group in skills %}
-        <div class="skill-card">
+        <div class="skill-card" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
           <h3>{{ group.category }}</h3>
           <ul class="tag-list">
             {% for item in group['items'] %}
-            <li class="tag">{{ item }}</li>
+            <li class="tag" style="--i: {{ loop.index0 }}">{{ item }}</li>
             {% endfor %}
           </ul>
         </div>
@@ -93,17 +114,22 @@
 
     <!-- FLAGSHIP PROJECT -->
     <section class="section flagship" id="flagship">
-      <h2 class="section__title"><span>03.</span> Flagship Project</h2>
+      <h2 class="section__title" data-reveal><span>03.</span> Flagship Project</h2>
 
-      <div class="flagship__card">
-        <img class="flagship__cover" src="{{ flagship.image }}" alt="{{ flagship.name }} pipeline diagram">
+      <div class="flagship__card" data-reveal>
+        <div class="flagship__cover-wrap">
+          <img class="flagship__cover" src="{{ flagship.image }}" alt="{{ flagship.name }} pipeline diagram">
+        </div>
 
         <div class="flagship__body">
           <h3>{{ flagship.name }}</h3>
           <p class="flagship__tagline">{{ flagship.tagline }}</p>
 
           <div class="stat-row">
-            <div class="stat"><strong>{{ flagship.accuracy }}</strong><span>Accuracy</span></div>
+            <div class="stat">
+              <strong class="stat__count" data-count-to="92.78" data-suffix="%">0%</strong>
+              <span>Accuracy</span>
+            </div>
             <div class="stat"><strong>{{ flagship.approach }}</strong><span>Approach</span></div>
             <div class="stat"><strong>{{ flagship.base_model }}</strong><span>Base model</span></div>
           </div>
@@ -157,11 +183,13 @@
 
     <!-- SECONDARY PROJECTS -->
     <section class="section section--alt" id="projects">
-      <h2 class="section__title"><span>04.</span> More Projects</h2>
+      <h2 class="section__title" data-reveal><span>04.</span> More Projects</h2>
       <div class="project-grid">
         {% for p in projects %}
-        <article class="project-card {% if not p.is_ai %}project-card--minor{% endif %}">
-          <img class="project-card__img" src="{{ p.image }}" alt="{{ p.name }} cover">
+        <article class="project-card {% if not p.is_ai %}project-card--minor{% endif %}" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
+          <div class="project-card__img-wrap">
+            <img class="project-card__img" src="{{ p.image }}" alt="{{ p.name }} cover">
+          </div>
           <div class="project-card__body">
             <h3>{{ p.name }}</h3>
             <p>{{ p.description }}</p>
@@ -187,10 +215,10 @@
 
     <!-- EXPERIENCE -->
     <section class="section" id="experience">
-      <h2 class="section__title"><span>05.</span> Experience</h2>
+      <h2 class="section__title" data-reveal><span>05.</span> Experience</h2>
       <ol class="timeline">
         {% for e in experience %}
-        <li>
+        <li data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
           <div class="timeline__head">
             <h3>{{ e.role }}</h3>
             <span class="timeline__org">{{ e.org }}</span>
@@ -205,10 +233,10 @@
         {% endfor %}
       </ol>
 
-      <h3 class="subheading">Education</h3>
+      <h3 class="subheading" data-reveal>Education</h3>
       <ul class="education">
         {% for ed in education %}
-        <li>
+        <li data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
           <strong>{{ ed.program }}</strong> — {{ ed.school }}
           {% if ed.period %}<span class="muted">({{ ed.period }})</span>{% endif %}
         </li>
@@ -218,12 +246,12 @@
 
     <!-- CONTACT -->
     <section class="section section--alt contact" id="contact">
-      <h2 class="section__title"><span>06.</span> Contact</h2>
-      <p class="contact__intro">
+      <h2 class="section__title" data-reveal><span>06.</span> Contact</h2>
+      <p class="contact__intro" data-reveal>
         I'm open to AI/ML opportunities, collaborations, and interesting problems to
         solve. Reach out — I usually reply quickly.
       </p>
-      <div class="contact__links">
+      <div class="contact__links" data-reveal>
         <a class="btn btn--primary" href="mailto:{{ contact.email }}">✉ {{ contact.email }}</a>
         <a class="btn btn--ghost" href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn--ghost" href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
