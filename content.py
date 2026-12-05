@@ -195,7 +195,7 @@ FLAGSHIP_PROJECT = {
     ),
     "demo_url": None,  # TODO: add live Streamlit/Gradio/Flask demo link once hosted
     "repo_url": "https://github.com/ZelioGerald",  # TODO: replace with exact repo link
-    "image": "/static/img/flagship-placeholder.svg",
+    "image": "/static/img/flagship-cover.jpg",
 }
 
 # ---------------------------------------------------------------------------
@@ -218,6 +218,7 @@ SECONDARY_PROJECTS = [
         "key_challenge": "Handling varied user phrasing with a lightweight, "
                           "non-LLM conversational pipeline.",
         "is_ai": True,
+        "image": "/static/img/simple-chatbot.jpg",
     },
     {
         "name": "Real-Time Document Editor",
@@ -228,6 +229,7 @@ SECONDARY_PROJECTS = [
         "repo_url": "https://github.com/ZelioGerald",
         "key_challenge": "Syncing concurrent edits across clients without conflicts.",
         "is_ai": False,
+        "image": "/static/img/real-time-document-editor.jpg",
     },
     {
         "name": "Online Music Library",
@@ -238,6 +240,7 @@ SECONDARY_PROJECTS = [
         "repo_url": "https://github.com/ZelioGerald",
         "key_challenge": "Structuring a clean, browsable library experience.",
         "is_ai": False,
+        "image": "/static/img/online-music-library.jpg",
     },
     {
         "name": "Restaurant Point-of-Sale System",
@@ -249,6 +252,7 @@ SECONDARY_PROJECTS = [
         "key_challenge": "Implementing the same core system twice across two very "
                           "different stacks (desktop vs. web).",
         "is_ai": False,
+        "image": "/static/img/restaurant-point-of-sale-system.jpg",
     },
     {
         "name": "Calculator & Notification System",
@@ -259,6 +263,7 @@ SECONDARY_PROJECTS = [
         "repo_url": "https://github.com/ZelioGerald",
         "key_challenge": "Clean, responsive desktop UI with .NET.",
         "is_ai": False,
+        "image": "/static/img/calculator-and-notification-system.jpg",
     },
 ]
 
