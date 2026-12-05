@@ -308,6 +308,8 @@ EXPERIENCE = [
             "Palace, Akwa, Douala), plus a second networking day at Black & "
             "White, Bonanjo.",
         ],
+        "image": "/static/img/codeconnect-2026.jpg",
+        "image_caption": "At CodeConnect 2026 — “Engineering Done Right,” Crystal Palace, Akwa, Douala.",
     },
     {
         "role": "Software Development Intern",
