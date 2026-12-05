@@ -24,6 +24,12 @@ SITE = {
 
 HERO = {
     "greeting": "Hi, I'm Zelio Gerald Njunchop",
+    "roles": [
+        "AI / ML Engineer",
+        "Computer Vision Engineer",
+        "Python Developer",
+        "Instructor & Mentor",
+    ],
     "headline": "AI/ML Engineer specializing in Python, Computer Vision & Deep Learning",
     "subheadline": (
         "I build practical, real-world machine learning systems — from deep-learning "
