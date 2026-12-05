@@ -505,6 +505,26 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.5em; color: var(--text); }
 .timeline__period { color: var(--text-dim); font-size: 0.85rem; margin-left: auto; }
 .timeline ul { margin: 0; padding-left: 20px; color: var(--text-dim); font-size: 0.92rem; }
 
+.timeline__photo {
+  margin: 16px 0 0;
+  max-width: 280px;
+}
+.timeline__photo img {
+  border-radius: 10px;
+  border: 1px solid var(--surface-border);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+}
+.timeline__photo img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 16px 32px -18px rgba(60, 200, 130, 0.5);
+}
+.timeline__photo figcaption {
+  margin-top: 8px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
 .education { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 10px; }
 .education li { color: var(--text-dim); font-size: 0.95rem; }
 .education strong { color: var(--text); }

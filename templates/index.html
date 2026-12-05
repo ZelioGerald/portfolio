@@ -229,6 +229,12 @@
             <li>{{ b }}</li>
             {% endfor %}
           </ul>
+          {% if e.image %}
+          <figure class="timeline__photo">
+            <img src="{{ e.image }}" alt="{{ e.image_caption or (e.role + ' at ' + e.org) }}" loading="lazy">
+            {% if e.image_caption %}<figcaption>{{ e.image_caption }}</figcaption>{% endif %}
+          </figure>
+          {% endif %}
         </li>
         {% endfor %}
       </ol>

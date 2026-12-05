@@ -58,8 +58,8 @@ ABOUT = {
         "reaching 92.78% accuracy on bean & groundnut leaf images.",
         "Instructor/Trainer teaching Python, HTML, CSS & JavaScript to bootcamp "
         "students and mentoring interns on project-based learning.",
-        "Active member & event organiser with CodingHQ, a local developer community "
-        "in Douala.",
+        "Organising team member for CodeConnect, CodingHQ's annual end-of-year "
+        "conference, two years running (2025 & 2026) in Douala.",
         "Strong foundation in algorithms, problem-solving, and computer science "
         "fundamentals from HND + Software Engineering degree coursework.",
     ],
@@ -296,12 +296,20 @@ EXPERIENCE = [
     {
         "role": "Member & Event Organiser",
         "org": "CodingHQ",
-        "period": "2025",
+        "period": "2025 – 2026",
         "bullets": [
-            "Active member of the CodingHQ developer community.",
-            "Organising team member for the CodingHQ Conference (29 Nov 2025, "
-            "Crystal Palace, Akwa, Douala).",
+            "Active member of the CodingHQ developer community, and part of the "
+            "organising team for CodeConnect, CodingHQ's annual end-of-year "
+            "conference, two years running.",
+            "CodeConnect 2025 — organising team member (29 Nov 2025, Crystal "
+            "Palace, Akwa, Douala).",
+            "CodeConnect 2026 — organising team member for the main conference "
+            "day, themed “Engineering Done Right” (28 Nov 2026, Crystal "
+            "Palace, Akwa, Douala), plus a second networking day at Black & "
+            "White, Bonanjo.",
         ],
+        "image": "/static/img/codeconnect-2026.jpg",
+        "image_caption": "At CodeConnect 2026 — “Engineering Done Right,” Crystal Palace, Akwa, Douala.",
     },
     {
         "role": "Software Development Intern",
