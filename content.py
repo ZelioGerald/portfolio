@@ -199,7 +199,9 @@ FLAGSHIP_PROJECT = {
         "Final model reaches 92.78% test accuracy diagnosing bean & groundnut leaf "
         "disease classes, deployed behind a simple upload-a-photo Flask interface."
     ),
-    "demo_url": None,  # TODO: add live Streamlit/Gradio/Flask demo link once hosted
+    "demo_name": "PhytoGuard",
+    "demo_tagline": "Detect Early. Protect Better. Grow Stronger.",
+    "demo_url": "https://bit.ly/PHYTOGUARD",
     "repo_url": "https://github.com/ZelioGerald",  # TODO: replace with exact repo link
     "image": "/static/img/flagship-cover.jpg",
 }

@@ -169,10 +169,20 @@
             {% endfor %}
           </div>
 
+          {% if flagship.demo_url %}
+          <div class="demo-callout">
+            <div>
+              <strong>{{ flagship.demo_name or "Live Demo" }}</strong>
+              {% if flagship.demo_tagline %}<p>{{ flagship.demo_tagline }}</p>{% endif %}
+            </div>
+            <a class="btn btn--primary btn--glow" href="{{ flagship.demo_url }}" target="_blank" rel="noopener">
+              Try {{ flagship.demo_name or "the Live Demo" }} →
+            </a>
+          </div>
+          {% endif %}
+
           <div class="project-links">
-            {% if flagship.demo_url %}
-            <a class="btn btn--primary" href="{{ flagship.demo_url }}" target="_blank" rel="noopener">Live Demo</a>
-            {% else %}
+            {% if not flagship.demo_url %}
             <span class="btn btn--disabled" title="Demo not deployed yet">Live Demo — coming soon</span>
             {% endif %}
             <a class="btn btn--ghost" href="{{ flagship.repo_url }}" target="_blank" rel="noopener">GitHub Repo</a>
