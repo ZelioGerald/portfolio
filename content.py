@@ -69,27 +69,33 @@ ABOUT = {
 SKILLS = [
     {
         "category": "Languages",
+        "icon": "💻",
         "items": ["Python", "JavaScript", "PHP", "C", "C++", "C#"],
     },
     {
         "category": "ML / Deep Learning",
+        "icon": "🧠",
         "items": ["TensorFlow", "Keras", "Transfer Learning", "CNNs",
                    "Supervised Learning"],
     },
     {
         "category": "Computer Vision",
+        "icon": "👁",
         "items": ["OpenCV", "Image Augmentation", "MobileNetV2"],
     },
     {
         "category": "Data & Tooling",
+        "icon": "📊",
         "items": ["Pandas", "NumPy", "Scikit-learn", "Jupyter"],
     },
     {
         "category": "Deployment & Web",
+        "icon": "🚀",
         "items": ["Flask", "Streamlit", "Gradio", "FastAPI", "Laravel"],
     },
     {
         "category": "Other Tools",
+        "icon": "🛠",
         "items": ["Git & GitHub", "VS Code", "StarUML", "Arduino", "Proteus"],
     },
 ]
@@ -215,6 +221,7 @@ FLAGSHIP_PROJECT = {
 SECONDARY_PROJECTS = [
     {
         "name": "Simple Chatbot",
+        "icon": "💬",
         "description": "A conversational assistant application.",
         "problem": (
             "Explored conversational AI fundamentals by building a rule/NLP-driven "
@@ -230,6 +237,7 @@ SECONDARY_PROJECTS = [
     },
     {
         "name": "Real-Time Document Editor",
+        "icon": "📝",
         "description": "Collaborative live document editing (in progress).",
         "problem": "Enable multiple users to edit the same document simultaneously, in real time.",
         "tech_stack": ["JavaScript", "Python"],
@@ -241,6 +249,7 @@ SECONDARY_PROJECTS = [
     },
     {
         "name": "Online Music Library",
+        "icon": "🎵",
         "description": "A web application for browsing and managing music.",
         "problem": "Give users a simple interface to browse, organize and manage a music collection online.",
         "tech_stack": ["PHP", "JavaScript", "HTML", "CSS"],
@@ -252,6 +261,7 @@ SECONDARY_PROJECTS = [
     },
     {
         "name": "Restaurant Point-of-Sale System",
+        "icon": "🧾",
         "description": "A POS system built in both C# (.NET) and PHP.",
         "problem": "Help small restaurants manage orders, billing and sales tracking.",
         "tech_stack": ["C# (.NET)", "PHP"],
@@ -264,6 +274,7 @@ SECONDARY_PROJECTS = [
     },
     {
         "name": "Calculator & Notification System",
+        "icon": "🧮",
         "description": "Desktop utility applications.",
         "problem": "Practical desktop utilities for calculation and system notifications.",
         "tech_stack": ["C#"],
