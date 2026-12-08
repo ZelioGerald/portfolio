@@ -33,6 +33,15 @@ MINT = (46, 230, 168)
 MINT_BRIGHT = (123, 246, 212)
 MINT_DIM = (29, 92, 77)
 SLATE_BLUE = (58, 107, 216)
+
+# Rotating complementary palette for project icons/cards (matches the
+# CSS [data-accent] cycle: mint -> blue -> amber -> violet).
+PALETTE = [
+    MINT_BRIGHT,
+    (143, 176, 255),   # blue
+    (255, 211, 122),   # amber
+    (203, 178, 250),   # violet
+]
 TEXT_LIGHT = (235, 245, 240)
 TEXT_DIM = (150, 175, 165)
 
@@ -301,18 +310,20 @@ ICONS = {
 }
 
 
-def make_project_thumb(path, title, icon_key, size=(900, 560)):
+def make_project_thumb(path, title, icon_key, accent=None, size=(900, 560)):
+    accent = accent or MINT_BRIGHT
+    accent_dim = tuple(max(0, c // 3) for c in accent)
     img = _gradient_background(size, (14, 18, 25), (9, 11, 16))
     img = _add_glow_blobs(img, [
-        (size[0] * 0.8, size[1] * 0.2, 180, (*MINT_DIM, 75)),
-        (size[0] * 0.15, size[1] * 0.85, 150, (*SLATE_BLUE, 55)),
+        (size[0] * 0.8, size[1] * 0.2, 180, (*accent_dim, 85)),
+        (size[0] * 0.15, size[1] * 0.85, 150, (*SLATE_BLUE, 45)),
     ])
     img = _dot_grid(img, spacing=34, color=(255, 255, 255, 10))
     draw = ImageDraw.Draw(img)
     w, h = size
 
     draw.rounded_rectangle([32, 32, w - 32, h - 32], radius=26,
-                            outline=MINT_DIM, width=3)
+                            outline=accent_dim, width=3)
 
     # window chrome dots
     for i, color in enumerate([(230, 100, 100), (230, 190, 90), (100, 210, 140)]):
@@ -321,7 +332,7 @@ def make_project_thumb(path, title, icon_key, size=(900, 560)):
     # icon
     icon_fn = ICONS.get(icon_key)
     if icon_fn:
-        icon_fn(draw, w / 2, h / 2 - 50, 70, MINT_BRIGHT)
+        icon_fn(draw, w / 2, h / 2 - 50, 70, accent)
 
     f_title = _font(38)
     words = title.split(" ")
@@ -378,14 +389,17 @@ def main():
 
     from content import SECONDARY_PROJECTS  # local import to avoid app side-effects
 
-    for proj in SECONDARY_PROJECTS:
+    for index, proj in enumerate(SECONDARY_PROJECTS):
         # content.py sets each project's "image" to /static/img/<slug>.jpg —
-        # keep this slug rule in sync with that file.
+        # keep this slug rule in sync with that file. The accent color
+        # cycles the same way as the template's data-accent="{{ loop.index0
+        # % 4 }}" so generated artwork matches each card's hover color.
         slug = proj["name"].lower().replace(" ", "-").replace("&", "and")
         slug = "".join(c for c in slug if c.isalnum() or c == "-")
         out = os.path.join(IMG_DIR, f"{slug}.jpg")
         icon_key = PROJECT_ICON_MAP.get(proj["name"], "document")
-        make_project_thumb(out, proj["name"], icon_key)
+        accent = PALETTE[index % len(PALETTE)]
+        make_project_thumb(out, proj["name"], icon_key, accent=accent)
 
     print("Generated placeholder assets in", IMG_DIR)
 

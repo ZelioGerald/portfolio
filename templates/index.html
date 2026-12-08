@@ -100,7 +100,7 @@
       <h2 class="section__title" data-reveal><span>02.</span> Skills</h2>
       <div class="skills-grid">
         {% for group in skills %}
-        <div class="skill-card" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
+        <div class="skill-card" data-accent="{{ loop.index0 % 4 }}" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
           <h3>{{ group.category }}</h3>
           <ul class="tag-list">
             {% for item in group['items'] %}
@@ -126,12 +126,12 @@
           <p class="flagship__tagline">{{ flagship.tagline }}</p>
 
           <div class="stat-row">
-            <div class="stat">
+            <div class="stat" data-accent="0">
               <strong class="stat__count" data-count-to="92.78" data-suffix="%">0%</strong>
               <span>Accuracy</span>
             </div>
-            <div class="stat"><strong>{{ flagship.approach }}</strong><span>Approach</span></div>
-            <div class="stat"><strong>{{ flagship.base_model }}</strong><span>Base model</span></div>
+            <div class="stat" data-accent="1"><strong>{{ flagship.approach }}</strong><span>Approach</span></div>
+            <div class="stat" data-accent="2"><strong>{{ flagship.base_model }}</strong><span>Base model</span></div>
           </div>
 
           <h4>Problem</h4>
@@ -196,7 +196,7 @@
       <h2 class="section__title" data-reveal><span>04.</span> More Projects</h2>
       <div class="project-grid">
         {% for p in projects %}
-        <article class="project-card {% if not p.is_ai %}project-card--minor{% endif %}" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
+        <article class="project-card {% if not p.is_ai %}project-card--minor{% endif %}" data-accent="{{ loop.index0 % 4 }}" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
           <div class="project-card__img-wrap">
             <img class="project-card__img" src="{{ p.image }}" alt="{{ p.name }} cover">
           </div>

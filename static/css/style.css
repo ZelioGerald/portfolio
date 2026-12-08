@@ -1,10 +1,11 @@
 /* ---------------------------------------------------------------------
    Zelio Gerald Njunchop — AI/ML Portfolio
-   Design: dark slate base with a neon mint/emerald accent used
-   sparingly (buttons, links, key stats, hover states) rather than
-   tinting every surface/border green. Mobile-first, responsive, and
-   animated (scroll reveal, hover motion, animated hero/network art
-   generated with Pillow).
+   Design: dark slate base. Emerald/mint stays the primary brand accent
+   (buttons, links, nav, key stats), complemented by a small rotating
+   palette (blue, amber, violet) used across skill cards / project
+   cards / icons so sections read as varied rather than monochrome
+   green. Mobile-first, responsive, animated (scroll reveal, hover
+   motion, animated hero/network art generated with Pillow).
    ------------------------------------------------------------------- */
 
 :root {
@@ -14,17 +15,36 @@
   --surface-border: #28313f;
   --text: #e9edf3;
   --text-dim: #8d98aa;
+
+  /* Primary brand accent — emerald / neon mint */
   --accent: #2ee6a8;
   --accent-bright: #7bf6d4;
   --accent-dim: #1d5c4d;
   --accent-ink: #061512;
   --accent-soft: rgba(46, 230, 168, 0.12);
   --accent-glow: rgba(46, 230, 168, 0.45);
+
+  /* Complementary rotating palette */
+  --c-blue: #5b8cff;
+  --c-blue-soft: rgba(91, 140, 255, 0.14);
+  --c-amber: #f5b94d;
+  --c-amber-soft: rgba(245, 185, 77, 0.14);
+  --c-violet: #b18cf5;
+  --c-violet-soft: rgba(177, 140, 245, 0.14);
+
   --radius: 14px;
   --max-width: 1100px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Rotating accent utility — apply via data-accent="0..3" in markup.
+   Index 0 stays the primary mint; 1-3 cycle through blue/amber/violet
+   so repeated card grids (skills, projects) aren't monochrome. */
+[data-accent="0"] { --c: var(--accent); --c-bright: var(--accent-bright); --c-soft: var(--accent-soft); }
+[data-accent="1"] { --c: var(--c-blue); --c-bright: #8fb0ff; --c-soft: var(--c-blue-soft); }
+[data-accent="2"] { --c: var(--c-amber); --c-bright: #ffd37a; --c-soft: var(--c-amber-soft); }
+[data-accent="3"] { --c: var(--c-violet); --c-bright: #cbb2fa; --c-soft: var(--c-violet-soft); }
 
 * { box-sizing: border-box; }
 
@@ -390,16 +410,18 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.5em; color: var(--text); }
 .skill-card {
   background: var(--surface);
   border: 1px solid var(--surface-border);
+  border-top: 3px solid color-mix(in srgb, var(--c, var(--accent)) 55%, transparent);
   border-radius: var(--radius);
   padding: 20px;
   transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .skill-card:hover {
   transform: translateY(-6px);
-  border-color: var(--accent-dim);
-  box-shadow: 0 16px 32px -20px rgba(46, 230, 168, 0.45);
+  border-color: var(--surface-border);
+  border-top-color: var(--c, var(--accent));
+  box-shadow: 0 16px 32px -20px color-mix(in srgb, var(--c, var(--accent)) 45%, transparent);
 }
-.skill-card h3 { font-size: 1rem; color: var(--accent); margin-bottom: 12px; }
+.skill-card h3 { font-size: 1rem; color: var(--c, var(--accent)); margin-bottom: 12px; }
 
 .tag-list { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .tag {
@@ -443,10 +465,13 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.5em; color: var(--text); }
   border-radius: 10px;
   padding: 16px;
   text-align: center;
-  transition: transform 0.25s var(--ease);
+  transition: transform 0.25s var(--ease), border-color 0.25s ease;
 }
-.stat:hover { transform: translateY(-4px); }
-.stat strong { display: block; color: var(--accent); font-size: 1.1rem; margin-bottom: 4px; }
+.stat:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--c, var(--accent)) 50%, var(--surface-border));
+}
+.stat strong { display: block; color: var(--c, var(--accent)); font-size: 1.1rem; margin-bottom: 4px; }
 .stat span { color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
 
 .flagship__body h4 { margin-top: 28px; color: var(--text); font-size: 1.05rem; }
@@ -512,13 +537,24 @@ h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 0.5em; color: var(--text); }
 }
 .project-card:hover {
   transform: translateY(-8px);
-  border-color: var(--accent-dim);
-  box-shadow: 0 24px 40px -24px rgba(46, 230, 168, 0.4);
+  border-color: color-mix(in srgb, var(--c, var(--accent)) 55%, var(--surface-border));
+  box-shadow: 0 24px 40px -24px color-mix(in srgb, var(--c, var(--accent)) 40%, transparent);
 }
 .project-card--minor { opacity: 0.85; }
-.project-card__img-wrap { overflow: hidden; }
+.project-card__img-wrap { overflow: hidden; position: relative; }
+.project-card__img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c, var(--accent)) 16%, transparent);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.project-card:hover .project-card__img-wrap::after { opacity: 1; }
 .project-card__img { aspect-ratio: 16/10; object-fit: cover; transition: transform 0.5s var(--ease); }
 .project-card:hover .project-card__img { transform: scale(1.08); }
+.project-card__body h3 { color: var(--text); transition: color 0.25s ease; }
+.project-card:hover .project-card__body h3 { color: var(--c, var(--accent)); }
 .project-card__body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .project-card__body p { color: var(--text-dim); margin: 0; font-size: 0.92rem; }
 .project-card__challenge { font-size: 0.85rem !important; }
