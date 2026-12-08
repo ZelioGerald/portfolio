@@ -101,6 +101,7 @@
       <div class="skills-grid">
         {% for group in skills %}
         <div class="skill-card" data-accent="{{ loop.index0 % 4 }}" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
+          <span class="skill-card__badge">{{ group.icon }}</span>
           <h3>{{ group.category }}</h3>
           <ul class="tag-list">
             {% for item in group['items'] %}
@@ -127,11 +128,20 @@
 
           <div class="stat-row">
             <div class="stat" data-accent="0">
+              <span class="stat__badge">🎯</span>
               <strong class="stat__count" data-count-to="92.78" data-suffix="%">0%</strong>
-              <span>Accuracy</span>
+              <span class="stat__label">Accuracy</span>
             </div>
-            <div class="stat" data-accent="1"><strong>{{ flagship.approach }}</strong><span>Approach</span></div>
-            <div class="stat" data-accent="2"><strong>{{ flagship.base_model }}</strong><span>Base model</span></div>
+            <div class="stat" data-accent="1">
+              <span class="stat__badge">🧠</span>
+              <strong>{{ flagship.approach }}</strong>
+              <span class="stat__label">Approach</span>
+            </div>
+            <div class="stat" data-accent="2">
+              <span class="stat__badge">⚙️</span>
+              <strong>{{ flagship.base_model }}</strong>
+              <span class="stat__label">Base model</span>
+            </div>
           </div>
 
           <h4>Problem</h4>
@@ -201,6 +211,7 @@
             <img class="project-card__img" src="{{ p.image }}" alt="{{ p.name }} cover">
           </div>
           <div class="project-card__body">
+            <span class="project-card__badge">{{ p.icon }}</span>
             <h3>{{ p.name }}</h3>
             <p>{{ p.description }}</p>
             <p class="project-card__challenge"><strong>Key challenge:</strong> {{ p.key_challenge }}</p>
