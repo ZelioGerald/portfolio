@@ -131,17 +131,17 @@
           <p class="flagship__tagline">{{ flagship.tagline }}</p>
 
           <div class="stat-row">
-            <div class="stat" data-accent="0">
+            <div class="stat" data-accent="3">
               <span class="stat__badge">🎯</span>
               <strong class="stat__count" data-count-to="92.78" data-suffix="%">0%</strong>
               <span class="stat__label">Accuracy</span>
             </div>
-            <div class="stat" data-accent="1">
+            <div class="stat" data-accent="3">
               <span class="stat__badge">🧠</span>
               <strong>{{ flagship.approach }}</strong>
               <span class="stat__label">Approach</span>
             </div>
-            <div class="stat" data-accent="2">
+            <div class="stat" data-accent="3">
               <span class="stat__badge">⚙️</span>
               <strong>{{ flagship.base_model }}</strong>
               <span class="stat__label">Base model</span>
@@ -189,7 +189,7 @@
               <strong>{{ flagship.demo_name or "Live Demo" }}</strong>
               {% if flagship.demo_tagline %}<p>{{ flagship.demo_tagline }}</p>{% endif %}
             </div>
-            <a class="btn btn--primary btn--glow" href="{{ flagship.demo_url }}" target="_blank" rel="noopener">
+            <a class="btn btn--teal btn--glow" href="{{ flagship.demo_url }}" target="_blank" rel="noopener">
               Try {{ flagship.demo_name or "the Live Demo" }} →
             </a>
           </div>

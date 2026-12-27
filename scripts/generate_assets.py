@@ -29,18 +29,25 @@ IMG_DIR = os.path.join(ROOT, "static", "img")
 os.makedirs(IMG_DIR, exist_ok=True)
 
 # A small, consistent palette across all generated placeholders.
-MINT = (46, 230, 168)
-MINT_BRIGHT = (123, 246, 212)
-MINT_DIM = (29, 92, 77)
+# Primary brand accent is violet (matches --accent in style.css); teal-green
+# is kept as a secondary accent specifically for the flagship (plant disease)
+# artwork, as a nod to the project's agricultural subject without making the
+# whole site read "green."
+VIOLET = (139, 92, 246)
+VIOLET_BRIGHT = (185, 163, 251)
+VIOLET_DIM = (60, 45, 110)
+TEAL = (43, 182, 126)
+TEAL_BRIGHT = (111, 217, 171)
+TEAL_DIM = (26, 77, 57)
 SLATE_BLUE = (58, 107, 216)
 
 # Rotating complementary palette for project icons/cards (matches the
-# CSS [data-accent] cycle: mint -> blue -> amber -> violet).
+# CSS [data-accent] cycle: violet -> blue -> amber -> teal-green).
 PALETTE = [
-    MINT_BRIGHT,
+    VIOLET_BRIGHT,
     (143, 176, 255),   # blue
     (255, 211, 122),   # amber
-    (203, 178, 250),   # violet
+    TEAL_BRIGHT,
 ]
 TEXT_LIGHT = (235, 245, 240)
 TEXT_DIM = (150, 175, 165)
@@ -99,8 +106,8 @@ def make_flagship_card(path, size=(1200, 675)):
     img = _gradient_background(size, (10, 14, 20), (7, 9, 13))
     img = _add_glow_blobs(img, [
         (140, 560, 200, (*SLATE_BLUE, 70)),
-        (1080, 100, 170, (*MINT, 65)),
-        (960, 580, 120, (*MINT_DIM, 75)),
+        (1080, 100, 170, (*TEAL, 65)),
+        (960, 580, 120, (*TEAL_DIM, 75)),
     ])
     img = _dot_grid(img)
     draw = ImageDraw.Draw(img)
@@ -125,7 +132,7 @@ def make_flagship_card(path, size=(1200, 675)):
                                 radius=24, fill=(0, 0, 0, 60))
         draw.rounded_rectangle(
             [x0, y, x1, y + stage_h], radius=24,
-            outline=MINT_BRIGHT if i == 1 else MINT,
+            outline=TEAL_BRIGHT if i == 1 else TEAL,
             width=3, fill=(14, 26, 21),
         )
         f_label = _font(28)
@@ -135,16 +142,16 @@ def make_flagship_card(path, size=(1200, 675)):
                    label, font=f_label, fill=TEXT_LIGHT)
         tw2 = draw.textlength(s, font=f_sub)
         draw.text((x0 + (stage_w - tw2) / 2, y + stage_h / 2 + 10),
-                   s, font=f_sub, fill=MINT_BRIGHT)
+                   s, font=f_sub, fill=TEAL_BRIGHT)
 
     for i in range(2):
         x_from = centers[i][0] + stage_w // 2
         x_to = centers[i + 1][0] - stage_w // 2
         yy = centers[i][1]
-        draw.line([(x_from, yy), (x_to, yy)], fill=MINT, width=3)
+        draw.line([(x_from, yy), (x_to, yy)], fill=TEAL, width=3)
         draw.polygon(
             [(x_to, yy), (x_to - 14, yy - 9), (x_to - 14, yy + 9)],
-            fill=MINT,
+            fill=TEAL,
         )
 
     title_font = _font(38)
@@ -152,7 +159,7 @@ def make_flagship_card(path, size=(1200, 675)):
                font=title_font, fill=TEXT_LIGHT)
     tag_font = _font(20, bold=False)
     draw.text((44, 90), "Bean & groundnut leaf diagnosis — Python, TensorFlow, Flask",
-               font=tag_font, fill=MINT_BRIGHT)
+               font=tag_font, fill=TEAL_BRIGHT)
 
     img.save(path, quality=93)
 
@@ -184,12 +191,12 @@ def make_hero_network(path, size=(760, 760)):
         for i, a in enumerate(nodes[li]):
             for j, b in enumerate(nodes[li + 1]):
                 if (i + j) % 2 == 0:
-                    draw.line([a, b], fill=(*MINT_DIM, 130), width=2)
+                    draw.line([a, b], fill=(*VIOLET_DIM, 130), width=2)
 
     # Outer glow ring
     ring_r = 330
     draw.ellipse([cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r],
-                 outline=(*MINT_DIM, 160), width=2)
+                 outline=(*VIOLET_DIM, 160), width=2)
 
     # Nodes
     for li, col in enumerate(nodes):
@@ -198,12 +205,12 @@ def make_hero_network(path, size=(760, 760)):
             glow = Image.new("RGBA", size, (0, 0, 0, 0))
             gdraw = ImageDraw.Draw(glow)
             gdraw.ellipse([x - r * 3, y - r * 3, x + r * 3, y + r * 3],
-                          fill=(*MINT, 70))
+                          fill=(*VIOLET, 70))
             glow = glow.filter(ImageFilter.GaussianBlur(10))
             img = Image.alpha_composite(img, glow)
             draw = ImageDraw.Draw(img)
             draw.ellipse([x - r, y - r, x + r, y + r],
-                         fill=MINT_BRIGHT, outline=(8, 10, 14), width=2)
+                         fill=VIOLET_BRIGHT, outline=(8, 10, 14), width=2)
 
     img.save(path)
 
@@ -215,7 +222,7 @@ def make_hero_network(path, size=(760, 760)):
 def make_about_portrait(path, size=(640, 640)):
     img = _gradient_background(size, (13, 17, 24), (8, 10, 14))
     img = _add_glow_blobs(img, [
-        (size[0] * 0.28, size[1] * 0.22, 190, (*MINT, 55)),
+        (size[0] * 0.28, size[1] * 0.22, 190, (*VIOLET, 55)),
         (size[0] * 0.78, size[1] * 0.82, 190, (*SLATE_BLUE, 60)),
     ])
     draw = ImageDraw.Draw(img)
@@ -225,7 +232,7 @@ def make_about_portrait(path, size=(640, 640)):
     cx, cy = w / 2, h / 2
     for i, r in enumerate([230, 180, 130]):
         draw.ellipse([cx - r, cy - r, cx + r, cy + r],
-                      outline=MINT_DIM if i % 2 else MINT,
+                      outline=VIOLET_DIM if i % 2 else VIOLET,
                       width=3)
 
     # Monogram
@@ -237,7 +244,7 @@ def make_about_portrait(path, size=(640, 640)):
     sub_font = _font(26, bold=False)
     sub = "AI / ML ENGINEER"
     tw2 = draw.textlength(sub, font=sub_font)
-    draw.text((cx - tw2 / 2, cy + 60), sub, font=sub_font, fill=MINT_BRIGHT)
+    draw.text((cx - tw2 / 2, cy + 60), sub, font=sub_font, fill=VIOLET_BRIGHT)
 
     img.save(path, quality=93)
 
@@ -311,7 +318,7 @@ ICONS = {
 
 
 def make_project_thumb(path, title, icon_key, accent=None, size=(900, 560)):
-    accent = accent or MINT_BRIGHT
+    accent = accent or VIOLET_BRIGHT
     accent_dim = tuple(max(0, c // 3) for c in accent)
     img = _gradient_background(size, (14, 18, 25), (9, 11, 16))
     img = _add_glow_blobs(img, [
@@ -368,7 +375,7 @@ def make_favicon(path, size=(256, 256)):
     font = _font(150)
     text = "Z"
     tw = draw.textlength(text, font=font)
-    draw.text(((w - tw) / 2, h / 2 - 100), text, font=font, fill=MINT_BRIGHT)
+    draw.text(((w - tw) / 2, h / 2 - 100), text, font=font, fill=VIOLET_BRIGHT)
     img.save(path)
 
 
