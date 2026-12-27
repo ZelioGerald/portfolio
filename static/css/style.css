@@ -199,12 +199,13 @@ h1, h2, h3, h4 {
 }
 .nav__brand:hover { color: var(--accent); text-decoration: none; }
 .nav__brand .dot { color: var(--accent); }
-.nav__links { display: flex; gap: 28px; }
+.nav__links { position: relative; display: flex; gap: 28px; }
 .nav__links a {
   position: relative;
   color: var(--text-dim);
   font-size: 0.95rem;
   padding-bottom: 4px;
+  transition: color 0.2s ease;
 }
 .nav__links a::after {
   content: "";
@@ -219,7 +220,24 @@ h1, h2, h3, h4 {
 .nav__links a:hover { color: var(--accent); text-decoration: none; }
 .nav__links a:hover::after { width: 100%; }
 .nav__links a.is-active { color: var(--accent); }
-.nav__links a.is-active::after { width: 100%; }
+
+/* Sliding pill that tracks the active nav link's position/width,
+   positioned via inline style vars set by initScrollSpy(). */
+.nav__indicator {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+  transform: translateX(var(--nav-x, 0px));
+  width: var(--nav-w, 0px);
+  opacity: 0;
+  transition: transform 0.35s var(--ease), width 0.35s var(--ease), opacity 0.3s ease;
+  pointer-events: none;
+}
+.nav__indicator.is-visible { opacity: 1; }
 
 .nav__toggle {
   display: none;
@@ -629,10 +647,45 @@ h1, h2, h3, h4 {
 }
 
 /* ---------- Secondary projects ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: -0.8rem 0 2rem;
+}
+.filter-chip {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s var(--ease);
+}
+.filter-chip:hover { color: var(--text); border-color: var(--accent-dim); transform: translateY(-2px); }
+.filter-chip.is-active {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
+}
+.project-card.is-filtered-out {
+  display: none;
+}
+.project-card.is-entering {
+  animation: card-in 0.4s var(--ease);
+}
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .project-card {
   background: var(--surface);
@@ -642,10 +695,12 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0));
   transition: transform 0.3s var(--ease), box-shadow 0.3s ease, border-color 0.3s ease;
 }
+.project-card.is-tilting { transition: box-shadow 0.3s ease, border-color 0.3s ease; }
 .project-card:hover {
-  transform: translateY(-8px);
+  --lift: -8px;
   border-color: color-mix(in srgb, var(--c, var(--accent)) 55%, var(--surface-border));
   box-shadow: var(--shadow-md), 0 24px 40px -24px color-mix(in srgb, var(--c, var(--accent)) 40%, transparent);
 }
@@ -846,6 +901,95 @@ h1, h2, h3, h4 {
 .contact__intro { color: var(--text-dim); max-width: 620px; }
 .contact__links { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0; }
 .contact__location { color: var(--text-dim); }
+
+/* ---------- Cursor-tracked spotlight (skill/project/flagship cards) ----------
+   JS sets --mx/--my (pointer position, in px, relative to the card) on
+   mousemove; this radial gradient follows the cursor and fades in/out via
+   the .has-spotlight-active class JS toggles on enter/leave. Falls back to
+   simply not appearing if JS/pointer events are unavailable — purely
+   decorative, no layout dependency. */
+.skill-card, .project-card, .flagship__card, .stat {
+  position: relative;
+  isolation: isolate;
+}
+.skill-card::before, .project-card::before, .flagship__card::before, .stat::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--c, var(--accent)) 16%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.skill-card.has-spotlight-active::before,
+.project-card.has-spotlight-active::before,
+.flagship__card.has-spotlight-active::before,
+.stat.has-spotlight-active::before {
+  opacity: 1;
+}
+.skill-card > *, .stat > * { position: relative; z-index: 1; }
+.project-card__body, .flagship__body { position: relative; z-index: 1; }
+
+/* ---------- Back to top ---------- */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  color: var(--accent);
+  font-size: 1.2rem;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  z-index: 120;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease), visibility 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  transform: translateY(-3px);
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translate(-50%, 16px);
+  background: var(--surface);
+  border: 1px solid var(--accent-dim);
+  color: var(--text);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.25s ease, transform 0.25s var(--ease);
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.btn--icon { display: inline-flex; align-items: center; gap: 6px; }
 
 /* ---------- Footer ---------- */
 .footer {
