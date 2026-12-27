@@ -6,6 +6,9 @@
   <title>{{ site.title }}</title>
   <meta name="description" content="{{ hero.headline }}">
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -17,6 +20,7 @@
     <div class="nav__inner">
       <a class="nav__brand" href="#top">ZGN<span class="dot">.</span></a>
       <nav class="nav__links" aria-label="Primary">
+        <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
         <a href="#about" data-nav-link>About</a>
         <a href="#skills" data-nav-link>Skills</a>
         <a href="#flagship" data-nav-link>Flagship</a>
@@ -127,17 +131,17 @@
           <p class="flagship__tagline">{{ flagship.tagline }}</p>
 
           <div class="stat-row">
-            <div class="stat" data-accent="0">
+            <div class="stat" data-accent="3">
               <span class="stat__badge">🎯</span>
               <strong class="stat__count" data-count-to="92.78" data-suffix="%">0%</strong>
               <span class="stat__label">Accuracy</span>
             </div>
-            <div class="stat" data-accent="1">
+            <div class="stat" data-accent="3">
               <span class="stat__badge">🧠</span>
               <strong>{{ flagship.approach }}</strong>
               <span class="stat__label">Approach</span>
             </div>
-            <div class="stat" data-accent="2">
+            <div class="stat" data-accent="3">
               <span class="stat__badge">⚙️</span>
               <strong>{{ flagship.base_model }}</strong>
               <span class="stat__label">Base model</span>
@@ -185,7 +189,7 @@
               <strong>{{ flagship.demo_name or "Live Demo" }}</strong>
               {% if flagship.demo_tagline %}<p>{{ flagship.demo_tagline }}</p>{% endif %}
             </div>
-            <a class="btn btn--primary btn--glow" href="{{ flagship.demo_url }}" target="_blank" rel="noopener">
+            <a class="btn btn--teal btn--glow" href="{{ flagship.demo_url }}" target="_blank" rel="noopener">
               Try {{ flagship.demo_name or "the Live Demo" }} →
             </a>
           </div>
@@ -204,9 +208,16 @@
     <!-- SECONDARY PROJECTS -->
     <section class="section section--alt" id="projects">
       <h2 class="section__title" data-reveal><span>04.</span> More Projects</h2>
-      <div class="project-grid">
+
+      <div class="filter-bar" data-reveal role="tablist" aria-label="Filter projects">
+        <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter-chip" data-filter="ai" role="tab" aria-selected="false">AI / ML</button>
+        <button type="button" class="filter-chip" data-filter="other" role="tab" aria-selected="false">Web &amp; Desktop</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid">
         {% for p in projects %}
-        <article class="project-card {% if not p.is_ai %}project-card--minor{% endif %}" data-accent="{{ loop.index0 % 4 }}" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
+        <article class="project-card {% if not p.is_ai %}project-card--minor{% endif %}" data-filter-group="{{ 'ai' if p.is_ai else 'other' }}" data-accent="{{ loop.index0 % 4 }}" data-reveal data-reveal-delay="{{ loop.index0 % 4 }}">
           <div class="project-card__img-wrap">
             <img class="project-card__img" src="{{ p.image }}" alt="{{ p.name }} cover">
           </div>
@@ -289,6 +300,7 @@
       </p>
       <div class="contact__links" data-reveal>
         <a class="btn btn--primary" href="mailto:{{ contact.email }}">✉ {{ contact.email }}</a>
+        <button type="button" class="btn btn--ghost btn--icon" id="copyEmailBtn" data-email="{{ contact.email }}" aria-label="Copy email address to clipboard" title="Copy email address">⧉ Copy</button>
         <a class="btn btn--ghost" href="{{ contact.github }}" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn--ghost" href="{{ contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn--ghost" href="{{ contact.resume_path }}">Download CV</a>
@@ -301,6 +313,9 @@
   <footer class="footer">
     <p>&copy; {{ year }} {{ site.name }}. Built with Python &amp; Flask.</p>
   </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox__close" id="lightboxClose" aria-label="Close">&times;</button>
