@@ -29,10 +29,16 @@ IMG_DIR = os.path.join(ROOT, "static", "img")
 os.makedirs(IMG_DIR, exist_ok=True)
 
 # A small, consistent palette across all generated placeholders.
-# Primary brand accent is violet (matches --accent in style.css); teal-green
-# is kept as a secondary accent specifically for the flagship (plant disease)
-# artwork, as a nod to the project's agricultural subject without making the
-# whole site read "green."
+# Primary brand treatment is a blue -> violet gradient (matches
+# --accent-gradient in style.css) rather than one flat color, so the
+# brand-identity assets (hero network, monogram, favicon) blend BLUE on
+# one side toward VIOLET on the other. Teal-green is kept as a secondary
+# accent specifically for the flagship (plant disease) artwork, as a nod
+# to the project's agricultural subject without making the whole site
+# read "green."
+BLUE = (79, 109, 245)
+BLUE_BRIGHT = (150, 169, 253)
+BLUE_DIM = (33, 43, 97)
 VIOLET = (139, 92, 246)
 VIOLET_BRIGHT = (185, 163, 251)
 VIOLET_DIM = (60, 45, 110)
@@ -40,6 +46,10 @@ TEAL = (43, 182, 126)
 TEAL_BRIGHT = (111, 217, 171)
 TEAL_DIM = (26, 77, 57)
 SLATE_BLUE = (58, 107, 216)
+
+
+def _lerp_color(c1, c2, t):
+    return tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3))
 
 # Rotating complementary palette for project icons/cards (matches the
 # CSS [data-accent] cycle: violet -> blue -> amber -> teal-green).
@@ -103,7 +113,7 @@ def _dot_grid(img, spacing=28, color=(255, 255, 255, 14)):
 # ---------------------------------------------------------------------------
 
 def make_flagship_card(path, size=(1200, 675)):
-    img = _gradient_background(size, (10, 14, 20), (7, 9, 13))
+    img = _gradient_background(size, (14, 11, 24), (7, 9, 13))
     img = _add_glow_blobs(img, [
         (140, 560, 200, (*SLATE_BLUE, 70)),
         (1080, 100, 170, (*TEAL, 65)),
@@ -186,31 +196,46 @@ def make_hero_network(path, size=(760, 760)):
             col.append((layer_x[li], y))
         nodes.append(col)
 
-    # Connections (skip some for a less dense, cleaner look)
+    n_layers = len(nodes)
+
+    def layer_color(li, bright=False):
+        t = li / (n_layers - 1)
+        return _lerp_color(
+            BLUE_BRIGHT if bright else BLUE_DIM,
+            VIOLET_BRIGHT if bright else VIOLET_DIM,
+            t,
+        )
+
+    # Connections (skip some for a less dense, cleaner look) — colored by
+    # the midpoint between the two layers they bridge, so the whole graph
+    # reads as a blue -> violet gradient left to right.
     for li in range(len(nodes) - 1):
+        line_color = layer_color(li + 0.5)
         for i, a in enumerate(nodes[li]):
             for j, b in enumerate(nodes[li + 1]):
                 if (i + j) % 2 == 0:
-                    draw.line([a, b], fill=(*VIOLET_DIM, 130), width=2)
+                    draw.line([a, b], fill=(*line_color, 130), width=2)
 
     # Outer glow ring
     ring_r = 330
     draw.ellipse([cx - ring_r, cy - ring_r, cx + ring_r, cy + ring_r],
-                 outline=(*VIOLET_DIM, 160), width=2)
+                 outline=(*layer_color(n_layers / 2), 160), width=2)
 
     # Nodes
     for li, col in enumerate(nodes):
         r = 10 if li in (0, len(nodes) - 1) else 8
+        node_color = layer_color(li, bright=True)
+        glow_color = layer_color(li)
         for (x, y) in col:
             glow = Image.new("RGBA", size, (0, 0, 0, 0))
             gdraw = ImageDraw.Draw(glow)
             gdraw.ellipse([x - r * 3, y - r * 3, x + r * 3, y + r * 3],
-                          fill=(*VIOLET, 70))
+                          fill=(*glow_color, 70))
             glow = glow.filter(ImageFilter.GaussianBlur(10))
             img = Image.alpha_composite(img, glow)
             draw = ImageDraw.Draw(img)
             draw.ellipse([x - r, y - r, x + r, y + r],
-                         fill=VIOLET_BRIGHT, outline=(8, 10, 14), width=2)
+                         fill=node_color, outline=(8, 10, 14), width=2)
 
     img.save(path)
 
@@ -220,19 +245,22 @@ def make_hero_network(path, size=(760, 760)):
 # ---------------------------------------------------------------------------
 
 def make_about_portrait(path, size=(640, 640)):
-    img = _gradient_background(size, (13, 17, 24), (8, 10, 14))
+    img = _gradient_background(size, (22, 15, 44), (8, 6, 18))
     img = _add_glow_blobs(img, [
-        (size[0] * 0.28, size[1] * 0.22, 190, (*VIOLET, 55)),
-        (size[0] * 0.78, size[1] * 0.82, 190, (*SLATE_BLUE, 60)),
+        (size[0] * 0.28, size[1] * 0.22, 190, (*BLUE, 55)),
+        (size[0] * 0.78, size[1] * 0.82, 190, (*VIOLET, 60)),
     ])
     draw = ImageDraw.Draw(img)
     w, h = size
 
-    # Concentric hex-ish rings to suggest "ML / data" without a literal photo.
+    # Concentric hex-ish rings to suggest "ML / data" without a literal
+    # photo — alternating blue/violet so the rings themselves read as part
+    # of the brand gradient.
     cx, cy = w / 2, h / 2
+    ring_colors = [BLUE, VIOLET_DIM, VIOLET]
     for i, r in enumerate([230, 180, 130]):
         draw.ellipse([cx - r, cy - r, cx + r, cy + r],
-                      outline=VIOLET_DIM if i % 2 else VIOLET,
+                      outline=ring_colors[i % len(ring_colors)],
                       width=3)
 
     # Monogram
@@ -244,7 +272,8 @@ def make_about_portrait(path, size=(640, 640)):
     sub_font = _font(26, bold=False)
     sub = "AI / ML ENGINEER"
     tw2 = draw.textlength(sub, font=sub_font)
-    draw.text((cx - tw2 / 2, cy + 60), sub, font=sub_font, fill=VIOLET_BRIGHT)
+    draw.text((cx - tw2 / 2, cy + 60), sub, font=sub_font,
+               fill=_lerp_color(BLUE_BRIGHT, VIOLET_BRIGHT, 0.5))
 
     img.save(path, quality=93)
 
@@ -320,7 +349,7 @@ ICONS = {
 def make_project_thumb(path, title, icon_key, accent=None, size=(900, 560)):
     accent = accent or VIOLET_BRIGHT
     accent_dim = tuple(max(0, c // 3) for c in accent)
-    img = _gradient_background(size, (14, 18, 25), (9, 11, 16))
+    img = _gradient_background(size, (19, 14, 34), (8, 6, 16))
     img = _add_glow_blobs(img, [
         (size[0] * 0.8, size[1] * 0.2, 180, (*accent_dim, 85)),
         (size[0] * 0.15, size[1] * 0.85, 150, (*SLATE_BLUE, 45)),
@@ -371,11 +400,12 @@ def make_favicon(path, size=(256, 256)):
     img = Image.new("RGBA", size, (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     w, h = size
-    draw.rounded_rectangle([0, 0, w, h], radius=56, fill=(11, 14, 20, 255))
+    draw.rounded_rectangle([0, 0, w, h], radius=56, fill=(11, 8, 24, 255))
     font = _font(150)
     text = "Z"
     tw = draw.textlength(text, font=font)
-    draw.text(((w - tw) / 2, h / 2 - 100), text, font=font, fill=VIOLET_BRIGHT)
+    draw.text(((w - tw) / 2, h / 2 - 100), text, font=font,
+               fill=_lerp_color(BLUE_BRIGHT, VIOLET_BRIGHT, 0.5))
     img.save(path)
 
 
